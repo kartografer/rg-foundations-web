@@ -26,17 +26,17 @@ This is a single-page Angular application that serves as the public-facing websi
 - Tuition and fees
 - Contact information and enrollment inquiries
 
-The website is built with Angular 14 and uses UIKit for styling and responsive design.
+The website is built with Angular 22 and uses UIKit for styling and responsive design.
 
 ## 🛠 Technology Stack
 
-- **Framework**: Angular 14.2.1
-- **Language**: TypeScript 4.6.4
+- **Framework**: Angular 22
+- **Language**: TypeScript 6
 - **Styling**: SCSS with UIKit framework
 - **Icons**: Font Awesome
 - **Backend/Hosting**: Firebase (Hosting)
-- **Build Tool**: Angular CLI 14.2.2
-- **Testing**: Jasmine + Karma
+- **Build Tool**: Angular CLI 22 (`@angular/build`)
+- **Testing**: Vitest (Angular unit-test builder, jsdom)
 - **Linting**: ESLint (Angular ESLint)
 - **Code Formatting**: Prettier with Husky pre-commit hooks
 
@@ -44,10 +44,10 @@ The website is built with Angular 14 and uses UIKit for styling and responsive d
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js**: Version 14.x or 16.x (recommended)
-- **npm**: Version 6.x or higher (comes with Node.js)
+- **Node.js**: Version 24.15 or later (CLI 22 requires `^22.22.3 || ^24.15.0 || >=26`)
+- **npm**: Version 11 (comes with Node.js 24)
 - **Git**: For version control
-- **Angular CLI**: Version 14.x (will be installed via npm)
+- **Angular CLI**: Version 22 (installed via npm)
 
 To check your installed versions:
 
@@ -109,10 +109,10 @@ Production builds include:
 
 ### Testing
 
-| Command    | Description                                  |
-| ---------- | -------------------------------------------- |
-| `npm test` | Runs unit tests once using Karma and Jasmine |
-| `ng test`  | Runs tests in watch mode with live browser   |
+| Command    | Description                       |
+| ---------- | --------------------------------- |
+| `npm test` | Runs unit tests once using Vitest |
+| `ng test`  | Runs tests in watch mode          |
 
 ### Code Quality
 
@@ -295,15 +295,15 @@ The CI/CD pipeline is defined in `.github/workflows/node.js.yml` and consists of
 **Steps:**
 
 1. Checkout code from repository
-2. Set up Node.js 18.x environment
+2. Set up Node.js 24.x environment
 3. Install dependencies with `npm ci` (clean install)
 4. Build the project
-5. Run unit tests with Karma/Jasmine
+5. Run unit tests with Vitest
 
 **Environment:**
 
 - Runs on: `ubuntu-24.04`
-- Node.js version: `18.x`
+- Node.js version: `24.x`
 
 This job ensures that:
 
@@ -406,7 +406,7 @@ You can check the status of CI/CD pipelines:
 
 **Build fails in CI but works locally:**
 
-- Ensure you're using the correct Node.js version (18.x)
+- Ensure you're using the correct Node.js version (24.15 or later)
 - Run `npm ci` instead of `npm install` to match CI behavior
 - Check for uncommitted changes to `package-lock.json`
 
@@ -464,7 +464,7 @@ This builds the project and deploys to the `gh-pages` branch with the base href 
 **Issue**: `npm install` fails
 
 - **Solution**: Delete `node_modules/` and `package-lock.json`, then run `npm install` again
-- Ensure you're using Node.js 14.x or 16.x
+- Ensure you're using Node.js 24.15 or later
 
 **Issue**: Port 4200 already in use
 
