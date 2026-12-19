@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core'
 import { RouterModule, Router, NavigationEnd } from '@angular/router'
-import { CommonModule } from '@angular/common'
+
 import { filter } from 'rxjs/operators'
 
 @Component({
@@ -8,7 +8,7 @@ import { filter } from 'rxjs/operators'
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true,
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule],
 })
 export class AppComponent implements OnInit {
   isHome = true

@@ -1,4 +1,8 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core'
+import {
+  enableProdMode,
+  importProvidersFrom,
+  provideZoneChangeDetection,
+} from '@angular/core'
 import { bootstrapApplication } from '@angular/platform-browser'
 import { provideRouter } from '@angular/router'
 import { BrowserModule } from '@angular/platform-browser'
@@ -15,6 +19,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
+    provideZoneChangeDetection(),
     importProvidersFrom(BrowserModule),
     provideRouter(routes),
     provideFirebaseApp(() => initializeApp(environment.firebase)),

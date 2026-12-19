@@ -2,7 +2,8 @@
 <router-outlet></router-outlet>
 
 <!-- Home page content (displays when on home route) -->
-<div *ngIf="isHome">
+@if (isHome) {
+<div>
   <div class="uk-container uk-container-expand">
     <div class="uk-position-top">
       <nav
@@ -21,9 +22,9 @@
                 </defs>
                 <g mask="url(#circle-mask)">
                   <!--
-                  Adjust x, y, width, height, and transform to zoom and center as needed.
-                  Increase width+height for zoom-in; use x/y to offset.
-                -->
+                    Adjust x, y, width, height, and transform to zoom and center as needed.
+                    Increase width+height for zoom-in; use x/y to offset.
+                    -->
                   <image
                     href="assets/img/rgfoundationslogo.svg"
                     x="-75"
@@ -85,12 +86,10 @@
       </div>
     </div>
   </div>
-
   <div
     class="uk-container-expand uk-background-cover container-hero-large"
     style="background-image: url(assets/img/rgfoundations-hero.svg)"
   ></div>
-
   <div class="uk-section uk-container-expand">
     <div class="uk-container uk-container-expand" id="about">
       <!-- <h1 class="uk-heading-medium">rg foundations</h1> -->
@@ -144,13 +143,11 @@
         </div>
       </div>
     </div>
-
     <div
       class="uk-container uk-container-expand uk-margin-xlarge-top"
       id="academics"
     >
       <h1 class="uk-heading-medium">Academics</h1>
-
       <div class="educational-grid uk-child-width-1-1@s" uk-grid>
         <div>
           <div class="uk-card uk-card-default uk-width-1-1@m">
@@ -195,13 +192,13 @@
             <div class="uk-card-header light-card-header uk-border-rounded">
               <div class="uk-grid-small uk-flex-middle" uk-grid>
                 <!-- <div class="uk-width-auto">
-                <img
-                  class="uk-border-circle"
-                  width="40"
-                  height="40"
-                  src="assets/img/placeholder_600x400.svg"
-                />
-              </div> -->
+                  <img
+                    class="uk-border-circle"
+                    width="40"
+                    height="40"
+                    src="assets/img/placeholder_600x400.svg"
+                    />
+                </div> -->
                 <div class="uk-width-expand">
                   <h3 class="uk-card-title uk-margin-remove-bottom">
                     Educational Programming
@@ -278,7 +275,7 @@
                   width="40"
                   height="40"
                   src="assets/img/placeholder_600x400.svg"
-                />
+                  />
               </div> -->
                 <div class="uk-width-expand">
                   <h3 class="uk-card-title uk-margin-remove-bottom">
@@ -306,13 +303,13 @@
             <div class="uk-card-header light-card-header uk-border-rounded">
               <div class="uk-grid-small uk-flex-middle" uk-grid>
                 <!-- <div class="uk-width-auto">
-                <img
-                  class="uk-border-circle"
-                  width="40"
-                  height="40"
-                  src="assets/img/placeholder_600x400.svg"
+              <img
+                class="uk-border-circle"
+                width="40"
+                height="40"
+                src="assets/img/placeholder_600x400.svg"
                 />
-              </div> -->
+            </div> -->
                 <div class="uk-width-expand">
                   <h3 class="uk-card-title uk-margin-remove-bottom">
                     Extracurriculars
@@ -340,7 +337,6 @@
       </div>
     </div>
   </div>
-
   <div class="admissions uk-container uk-container-expand" id="admissions">
     <div class="uk-margin-large-top">
       <h2 class="uk-heading-small uk-text-center">Tuition & Fees</h2>
@@ -403,7 +399,6 @@
       </div>
     </div>
   </div>
-
   <div class="uk-container uk-container-expand uk-margin-xlarge-top" id="team">
     <h1 class="uk-heading-medium">Team</h1>
     <div class="uk-child-width-1-2@s uk-padding-medium" uk-grid>
@@ -482,7 +477,6 @@
       </div>
     </div>
   </div>
-
   <div class="uk-section">
     <div class="uk-container footer" id="contact">
       <footer class="uk-text-center">
@@ -495,8 +489,8 @@
           </defs>
           <g mask="url(#circle-mask)">
             <!--
-            Adjust x, y, width, height, and transform to zoom and center as needed.
-            Increase width+height for zoom-in; use x/y to offset.
+          Adjust x, y, width, height, and transform to zoom and center as needed.
+          Increase width+height for zoom-in; use x/y to offset.
           -->
             <image
               href="assets/img/rgfoundationslogo.svg"
@@ -537,3 +531,4 @@
     </div>
   </div>
 </div>
+}
