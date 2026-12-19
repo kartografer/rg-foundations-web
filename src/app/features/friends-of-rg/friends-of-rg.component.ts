@@ -1,4 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core'
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { RouterModule } from '@angular/router'
 import { Title, Meta } from '@angular/platform-browser'
@@ -23,6 +28,7 @@ export interface OrganizationValue {
   templateUrl: './friends-of-rg.component.html',
   styleUrls: ['./friends-of-rg.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, RouterModule],
 })
 export class FriendsOfRgComponent implements OnInit {
