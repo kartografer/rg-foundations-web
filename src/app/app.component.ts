@@ -1,4 +1,10 @@
-import { Component, OnInit, inject } from '@angular/core'
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy,
+  signal,
+} from '@angular/core'
 import { RouterModule, Router, NavigationEnd } from '@angular/router'
 
 import { filter } from 'rxjs/operators'
@@ -8,17 +14,18 @@ import { filter } from 'rxjs/operators'
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterModule],
 })
 export class AppComponent implements OnInit {
-  isHome = true
+  isHome = signal(true)
   private router = inject(Router)
 
   ngOnInit() {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
-        this.isHome = !event.urlAfterRedirects.startsWith('/donate')
+        this.isHome.set(!event.urlAfterRedirects.startsWith('/donate'))
       })
     this.setJsonLdSchema()
   }
