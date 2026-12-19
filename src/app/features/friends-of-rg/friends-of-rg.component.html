@@ -167,18 +167,19 @@
       Our Core Values
     </h3>
     <div class="uk-grid uk-grid-match uk-margin-bottom" uk-grid>
-      <div
-        *ngFor="let value of coreValues"
-        class="uk-width-1-3@m uk-width-1-1@s"
-      >
+      @for (value of coreValues; track value) {
+      <div class="uk-width-1-3@m uk-width-1-1@s">
         <div class="value-card">
-          <div class="value-icon" *ngIf="value.icon">
+          @if (value.icon) {
+          <div class="value-icon">
             <i [ngClass]="value.icon"></i>
           </div>
+          }
           <h4>{{ value.title }}</h4>
           <p>{{ value.description }}</p>
         </div>
       </div>
+      }
     </div>
   </div>
 </div>
@@ -191,15 +192,14 @@
     </h2>
 
     <div class="uk-grid uk-grid-match" uk-grid>
-      <div
-        *ngFor="let member of boardMembers"
-        class="uk-width-1-3@m uk-width-1-1@s"
-      >
+      @for (member of boardMembers; track member) {
+      <div class="uk-width-1-3@m uk-width-1-1@s">
         <div class="board-member-card">
           <h4>{{ member.firstName }} {{ member.lastName }}</h4>
           <p class="board-member-title">{{ member.title }}</p>
         </div>
       </div>
+      }
     </div>
   </div>
 </div>
