@@ -4,21 +4,22 @@ Welcome to the RG Foundations website repository! This project contains the offi
 
 ## 📋 Table of Contents
 
-- [Project Overview](#project-overview)
-- [Technology Stack](#technology-stack)
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Available Commands](#available-commands)
-- [Project Structure](#project-structure)
-- [Development Workflow](#development-workflow)
-- [Best Practices](#best-practices)
-- [CI/CD Pipeline](#cicd-pipeline)
-- [Deployment](#deployment)
-- [Troubleshooting](#troubleshooting)
+- [Project Overview](#-project-overview)
+- [Technology Stack](#-technology-stack)
+- [Prerequisites](#-prerequisites)
+- [Getting Started](#-getting-started)
+- [Available Commands](#-available-commands)
+- [Project Structure](#-project-structure)
+- [Development Workflow](#-development-workflow)
+- [Best Practices](#-best-practices)
+- [CI/CD Pipeline](#-cicd-pipeline)
+- [Deployment](#-deployment)
+- [Updating Dependencies](#-updating-dependencies)
+- [Troubleshooting](#-troubleshooting)
 
 ## 🎯 Project Overview
 
-This is a single-page Angular application that serves as the public-facing website for RG Foundations. The site provides information about:
+This is a single-page Angular application that serves as the public-facing website for RG Foundations. The home page (`/`) provides information about:
 
 - The school's philosophy and mission
 - Academic programs and curriculum
@@ -26,7 +27,9 @@ This is a single-page Angular application that serves as the public-facing websi
 - Tuition and fees
 - Contact information and enrollment inquiries
 
-The website is built with Angular 22 and uses UIKit for styling and responsive design.
+A separate donation page at `/donate` presents The Friends of RG Foundations, Inc., the non-profit that supports children on the autism spectrum.
+
+The website is built with Angular 22 using standalone components and UIKit for styling and responsive design.
 
 ## 🛠 Technology Stack
 
@@ -34,11 +37,11 @@ The website is built with Angular 22 and uses UIKit for styling and responsive d
 - **Language**: TypeScript 6
 - **Styling**: SCSS with UIKit framework
 - **Icons**: Font Awesome
-- **Backend/Hosting**: Firebase (Hosting)
+- **Backend/Hosting**: Firebase Hosting, with Firebase Performance Monitoring via `@angular/fire`
 - **Build Tool**: Angular CLI 22 (`@angular/build`)
 - **Testing**: Vitest (Angular unit-test builder, jsdom)
 - **Linting**: ESLint (Angular ESLint)
-- **Code Formatting**: Prettier with Husky pre-commit hooks
+- **Code Formatting**: Prettier, with a Husky pre-commit hook that formats staged files and runs lint
 
 ## 📦 Prerequisites
 
@@ -69,10 +72,10 @@ cd rgfoundations-web
 ### 2. Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-This will install all required dependencies and run post-install scripts including Husky setup for Git hooks.
+This installs the exact versions in `package-lock.json` and runs the `postinstall` script, which sets up the Husky Git hooks.
 
 ### 3. Start the Development Server
 
@@ -80,7 +83,7 @@ This will install all required dependencies and run post-install scripts includi
 npm start
 ```
 
-The application will automatically open in your browser at `http://localhost:4200/`. The app will automatically reload whenever you make changes to source files.
+Open `http://localhost:4200/` in your browser. The app reloads automatically whenever you change source files.
 
 ## 📜 Available Commands
 
@@ -114,32 +117,28 @@ Production builds include:
 | `npm test` | Runs unit tests once using Vitest |
 | `ng test`  | Runs tests in watch mode          |
 
+Tests run in Node with a jsdom DOM, so no browser is needed. Spec files live next to the code they test (`*.spec.ts`) and use Vitest globals (`describe`, `it`, `expect`).
+
 ### Code Quality
 
-| Command                 | Description                                             |
-| ----------------------- | ------------------------------------------------------- |
-| `npm run pretty:staged` | Formats staged files with Prettier (runs on pre-commit) |
-| `npm run lint`          | Lints TypeScript and template files                     |
-
-### Deployment
-
-| Command                 | Description                                    |
-| ----------------------- | ---------------------------------------------- |
-| `npm run deploy:github` | Deploys to GitHub Pages with base href `/web/` |
+| Command                 | Description                                              |
+| ----------------------- | -------------------------------------------------------- |
+| `npm run pretty:staged` | Formats staged files with Prettier (runs on pre-commit)  |
+| `npm run lint`          | Lints TypeScript and template files (runs on pre-commit) |
 
 ### Code Generation
 
 The Angular CLI provides powerful code generation tools:
 
 ```bash
-# Generate a new component
-ng generate component components/my-component
+# Generate a new standalone component
+ng generate component features/my-feature
 
 # Generate a new service
 ng generate service services/my-service
 
 # Generate other artifacts
-ng generate directive|pipe|guard|interface|enum|module <name>
+ng generate directive|pipe|guard|interface|enum <name>
 ```
 
 ## 📁 Project Structure
@@ -148,26 +147,32 @@ ng generate directive|pipe|guard|interface|enum|module <name>
 rgfoundations-web/
 ├── src/
 │   ├── app/
-│   │   ├── app.component.ts        # Main component logic
-│   │   ├── app.component.html      # Main template
-│   │   ├── app.component.scss      # Component-specific styles
-│   │   ├── app.module.ts           # Main application module
-│   │   └── app-routing.module.ts   # Routing configuration
+│   │   ├── app.component.ts        # Root component (home page content)
+│   │   ├── app.component.html      # Root template
+│   │   ├── app.component.scss      # Root component styles
+│   │   ├── app.component.spec.ts   # Root component tests
+│   │   ├── app-routing.module.ts   # Route definitions (`/donate`)
+│   │   └── features/
+│   │       └── friends-of-rg/      # Donation page component
 │   ├── assets/
-│   │   ├── css/                    # Global stylesheets
 │   │   ├── img/                    # Images and graphics
 │   │   └── favicon/                # Favicon files
 │   ├── environments/
 │   │   ├── environment.ts          # Development environment config
 │   │   └── environment.prod.ts     # Production environment config
 │   ├── index.html                  # Main HTML entry point
-│   ├── main.ts                     # Application bootstrap
+│   ├── main.ts                     # Application bootstrap (bootstrapApplication)
 │   ├── styles.scss                 # Global styles
-│   └── polyfills.ts                # Browser polyfills
+│   ├── polyfills.ts                # Browser polyfills (zone.js)
+│   └── test.ts                     # Test setup (zone.js/testing)
+├── .github/workflows/node.js.yml   # CI/CD pipeline
 ├── angular.json                    # Angular CLI configuration
-├── package.json                    # Dependencies and scripts
-├── tsconfig.json                   # TypeScript configuration
+├── eslint.config.js                # ESLint configuration
 ├── firebase.json                   # Firebase hosting configuration
+├── package.json                    # Dependencies and scripts
+├── tsconfig.json                   # Base TypeScript configuration
+├── tsconfig.app.json               # App build TypeScript configuration
+├── tsconfig.spec.json              # Test TypeScript configuration
 └── README.md                       # This file
 ```
 
@@ -202,7 +207,7 @@ rgfoundations-web/
    git commit -m "Description of changes"
    ```
 
-   Note: Prettier will automatically format staged files on commit via Husky
+   Note: The Husky pre-commit hook formats staged files with Prettier and runs `npm run lint`. Fix any lint errors before committing; don't bypass the hook.
 
 6. **Push to remote**:
    ```bash
@@ -240,7 +245,7 @@ The project uses UIKit's standard breakpoints:
 ### Code Style
 
 1. **Use TypeScript types**: Always define types for variables and function parameters
-2. **Follow Angular style guide**: Use the official [Angular Style Guide](https://angular.io/guide/styleguide)
+2. **Follow Angular style guide**: Use the official [Angular Style Guide](https://angular.dev/style-guide)
 3. **Component structure**: Keep templates, styles, and logic in separate files
 4. **Naming conventions**:
    - Components: `kebab-case` for files, `PascalCase` for classes
@@ -266,7 +271,7 @@ The project uses UIKit's standard breakpoints:
 1. **Lazy loading**: Consider splitting large modules
 2. **Image optimization**: Compress images before adding to `assets/img/`
 3. **Bundle size**: Monitor build output and avoid large dependencies
-4. **Change detection**: Use `OnPush` strategy when appropriate
+4. **Change detection**: Components use `OnPush` (the Angular 22 default, enforced by lint). Keep state that changes after the first render in signals so the view updates.
 
 ### Git
 
@@ -275,7 +280,7 @@ The project uses UIKit's standard breakpoints:
 3. **Pull before push**: Always pull latest changes before pushing
 4. **Code review**: Have another developer review significant changes
 
-## � CI/CD Pipeline
+## 🔄 CI/CD Pipeline
 
 ### Overview
 
@@ -322,7 +327,7 @@ This job ensures that:
 **Steps:**
 
 1. Checkout code from repository
-2. Set up Node.js environment
+2. Set up Node.js 24.x environment
 3. Install dependencies with `npm ci`
 4. Build production-optimized bundle (`npm run build:prod`)
 5. Deploy to Firebase Hosting using official Firebase action
@@ -399,7 +404,7 @@ You can check the status of CI/CD pipelines:
 2. **On Pull Requests**: Status checks appear at the bottom of each PR
 3. **Badges**: Add a status badge to your README (optional):
    ```markdown
-   ![CI](https://github.com/<org>/<repo>/workflows/Angular%20CI/badge.svg)
+   ![CI](https://github.com/kartografer/rg-foundations-web/actions/workflows/node.js.yml/badge.svg)
    ```
 
 ### Troubleshooting CI/CD
@@ -412,7 +417,7 @@ You can check the status of CI/CD pipelines:
 
 **Tests pass locally but fail in CI:**
 
-- CI runs in headless Chrome; ensure tests don't rely on browser-specific features
+- Tests run in jsdom, not a real browser; avoid relying on layout, CSS or browser-only APIs
 - Check for timing issues or race conditions in async tests
 - Verify all test dependencies are in `package.json` (not globally installed)
 
@@ -423,14 +428,7 @@ You can check the status of CI/CD pipelines:
 - Ensure production build completes successfully
 - Review Firebase Console for quota or permission issues
 
-**Performance:**
-
-- Average build time: ~2-3 minutes
-- Average test time: ~1-2 minutes
-- Average deployment time: ~1-2 minutes
-- Total pipeline: ~5-7 minutes
-
-## �🚀 Deployment
+## 🚀 Deployment
 
 ### Firebase Hosting
 
@@ -443,19 +441,26 @@ The site is configured for Firebase Hosting. To deploy:
    ```
 
 2. **Deploy to Firebase**:
+
    ```bash
    firebase deploy
    ```
 
-### GitHub Pages
-
-To deploy to GitHub Pages:
+Production deploys normally happen automatically from CI on merge to `main`. To test a build first, deploy it to a temporary preview channel:
 
 ```bash
-npm run deploy:github
+npm run build:prod
+firebase hosting:channel:deploy <channel-name>
 ```
 
-This builds the project and deploys to the `gh-pages` branch with the base href `/web/`.
+Production builds inline Google Fonts CSS at build time, so `npm run build:prod` needs network access to `fonts.googleapis.com`.
+
+## 🧰 Updating Dependencies
+
+- Upgrade Angular-family packages together with `ng update`, for example `npx ng update @angular/core @angular/cli @angular/fire angular-eslint`. Angular packages pin each other's versions exactly, so single-package updates (including Dependabot PRs for one `@angular/*` package) usually fail `npm ci` with `ERESOLVE`.
+- Never use `--force` or `--legacy-peer-deps`.
+- `ng update` refuses to run with uncommitted changes, so commit after each step.
+- Run `npm audit` after updating, and `npm audit fix` (without `--force`) for compatible fixes.
 
 ## 🔧 Troubleshooting
 
@@ -463,8 +468,8 @@ This builds the project and deploys to the `gh-pages` branch with the base href 
 
 **Issue**: `npm install` fails
 
-- **Solution**: Delete `node_modules/` and `package-lock.json`, then run `npm install` again
-- Ensure you're using Node.js 24.15 or later
+- **Solution**: Delete `node_modules/`, then run `npm ci`. Keep `package-lock.json`; it holds the exact Angular versions that install together.
+- Ensure you're using Node.js 24.15 or later and npm 11
 
 **Issue**: Port 4200 already in use
 
@@ -481,7 +486,7 @@ This builds the project and deploys to the `gh-pages` branch with the base href 
 
 **Issue**: Build errors after updating dependencies
 
-- **Solution**: Run `npm run postinstall` to ensure Angular Ivy compatibility
+- **Solution**: Make sure all `@angular/*` packages share the same major version (`npm ls @angular/core @angular/compiler`). If they don't, update them together with `ng update` (see [Updating Dependencies](#-updating-dependencies)).
 
 **Issue**: Husky hooks not running
 
@@ -489,7 +494,7 @@ This builds the project and deploys to the `gh-pages` branch with the base href 
 
 ### Getting Help
 
-- Check the [Angular Documentation](https://angular.io/docs)
+- Check the [Angular Documentation](https://angular.dev)
 - Review [UIKit Documentation](https://getuikit.com/docs/introduction)
 - Use `ng help` for Angular CLI commands
 - Check existing issues in the repository
