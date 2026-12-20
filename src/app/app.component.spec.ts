@@ -1,14 +1,14 @@
-import { TestBed, waitForAsync } from '@angular/core/testing'
+import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 import { AppComponent } from './app.component'
 
 describe('AppComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [AppComponent],
       providers: [provideRouter([])],
     }).compileComponents()
-  }))
+  })
 
   const TITLE = 'RG Foundations'
 
