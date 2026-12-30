@@ -172,7 +172,7 @@
         <div class="value-card">
           @if (value.icon) {
           <div class="value-icon">
-            <i [ngClass]="value.icon"></i>
+            <span [attr.uk-icon]="'icon: ' + value.icon + '; ratio: 2'"></span>
           </div>
           }
           <h4>{{ value.title }}</h4>
@@ -227,14 +227,14 @@
       </svg>
       <address>
         <p>
-          <i class="fas fa-envelope-open-text"></i>
+          <span uk-icon="mail"></span>
           Email:
           <a
             href="mailto:friendsofrgfoundations@gmail.com?subject=Friends of RG Inquiry"
             >friendsofrgfoundations&#64;gmail.com</a
           >
           <br />
-          <i class="fas fa-phone"></i>
+          <span uk-icon="receiver"></span>
           Phone:
           <a href="tel:305-586-2953">(305) 586-2953</a>
         </p>
@@ -246,10 +246,7 @@
             South Miami, FL 33143</a
           >
         </p>
-        <p>
-          <i class="fas fa-copyright"></i>
-          THE FRIENDS OF RG FOUNDATIONS, INC.
-        </p>
+        <p>&copy; THE FRIENDS OF RG FOUNDATIONS, INC.</p>
       </address>
     </footer>
   </div>
