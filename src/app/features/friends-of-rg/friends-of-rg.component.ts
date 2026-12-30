@@ -4,7 +4,6 @@ import {
   inject,
   ChangeDetectionStrategy,
 } from '@angular/core'
-import { CommonModule } from '@angular/common'
 import { RouterModule } from '@angular/router'
 import { Title, Meta } from '@angular/platform-browser'
 import { environment } from '../../../environments/environment'
@@ -29,7 +28,7 @@ export interface OrganizationValue {
   styleUrls: ['./friends-of-rg.component.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
 })
 export class FriendsOfRgComponent implements OnInit {
   private titleService = inject(Title)
@@ -189,19 +188,19 @@ export class FriendsOfRgComponent implements OnInit {
       title: 'Equity',
       description:
         'We believe every child deserves access to quality education and support services without financial barriers standing in the way of their success.',
-      icon: 'fas fa-balance-scale',
+      icon: 'world',
     },
     {
       title: 'Inclusion',
       description:
         'We are committed to creating and supporting inclusive educational environments where all children, especially those on the autism spectrum, are valued, understood, and empowered to reach their full potential.',
-      icon: 'fas fa-handshake',
+      icon: 'users',
     },
     {
       title: 'Impact',
       description:
         'We measure success by the positive, lasting changes we create in the lives of the children and families we serve, and we remain accountable to our mission with transparency and integrity.',
-      icon: 'fas fa-star',
+      icon: 'star',
     },
   ]
 }

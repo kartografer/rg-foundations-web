@@ -36,7 +36,7 @@ The website is built with Angular 22 using standalone components and UIKit for s
 - **Framework**: Angular 22
 - **Language**: TypeScript 6
 - **Styling**: SCSS with UIKit framework
-- **Icons**: Font Awesome
+- **Icons**: UIKit icons
 - **Backend/Hosting**: Firebase Hosting, with Firebase Performance Monitoring via `@angular/fire`
 - **Build Tool**: Angular CLI 22 (`@angular/build`)
 - **Testing**: Vitest (Angular unit-test builder, jsdom)
