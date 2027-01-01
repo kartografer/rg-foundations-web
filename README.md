@@ -2,7 +2,7 @@
 
 Welcome to the RG Foundations website repository! This project contains the official website for RG Foundations, an alternative educational setting that provides individualized instruction and support for students with special needs.
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Project Overview](#-project-overview)
 - [Technology Stack](#-technology-stack)
@@ -17,7 +17,7 @@ Welcome to the RG Foundations website repository! This project contains the offi
 - [Updating Dependencies](#-updating-dependencies)
 - [Troubleshooting](#-troubleshooting)
 
-## 🎯 Project Overview
+## Project Overview
 
 This is a single-page Angular application that serves as the public-facing website for RG Foundations. The home page (`/`) provides information about:
 
@@ -31,7 +31,7 @@ A separate donation page at `/donate` presents The Friends of RG Foundations, In
 
 The website is built with Angular 22 using standalone components and UIKit for styling and responsive design.
 
-## 🛠 Technology Stack
+## Technology Stack
 
 - **Framework**: Angular 22
 - **Language**: TypeScript 6
@@ -43,7 +43,7 @@ The website is built with Angular 22 using standalone components and UIKit for s
 - **Linting**: ESLint (Angular ESLint)
 - **Code Formatting**: Prettier, with a Husky pre-commit hook that formats staged files and runs lint
 
-## 📦 Prerequisites
+## Prerequisites
 
 Before you begin, ensure you have the following installed:
 
@@ -60,7 +60,7 @@ npm --version
 git --version
 ```
 
-## 🚀 Getting Started
+## Getting Started 🚀
 
 ### 1. Clone the Repository
 
@@ -85,7 +85,7 @@ npm start
 
 Open `http://localhost:4200/` in your browser. The app reloads automatically whenever you change source files.
 
-## 📜 Available Commands
+## Available Commands
 
 ### Development
 
@@ -141,7 +141,7 @@ ng generate service services/my-service
 ng generate directive|pipe|guard|interface|enum <name>
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 rgfoundations-web/
@@ -176,7 +176,7 @@ rgfoundations-web/
 └── README.md                       # This file
 ```
 
-## 💻 Development Workflow
+## Development Workflow
 
 ### Making Changes
 
@@ -240,7 +240,7 @@ The project uses UIKit's standard breakpoints:
 - **Large (l)**: ≥ 1200px
 - **XLarge (xl)**: ≥ 1600px
 
-## ✅ Best Practices
+## Best Practices
 
 ### Code Style
 
@@ -280,7 +280,7 @@ The project uses UIKit's standard breakpoints:
 3. **Pull before push**: Always pull latest changes before pushing
 4. **Code review**: Have another developer review significant changes
 
-## 🔄 CI/CD Pipeline
+## CI/CD Pipeline
 
 ### Overview
 
@@ -428,7 +428,7 @@ You can check the status of CI/CD pipelines:
 - Ensure production build completes successfully
 - Review Firebase Console for quota or permission issues
 
-## 🚀 Deployment
+## Deployment 🚀
 
 ### Firebase Hosting
 
@@ -455,14 +455,14 @@ firebase hosting:channel:deploy <channel-name>
 
 Production builds inline Google Fonts CSS at build time, so `npm run build:prod` needs network access to `fonts.googleapis.com`.
 
-## 🧰 Updating Dependencies
+## Updating Dependencies
 
 - Upgrade Angular-family packages together with `ng update`, for example `npx ng update @angular/core @angular/cli @angular/fire angular-eslint`. Angular packages pin each other's versions exactly, so single-package updates (including Dependabot PRs for one `@angular/*` package) usually fail `npm ci` with `ERESOLVE`.
 - Never use `--force` or `--legacy-peer-deps`.
 - `ng update` refuses to run with uncommitted changes, so commit after each step.
 - Run `npm audit` after updating, and `npm audit fix` (without `--force`) for compatible fixes.
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -499,10 +499,6 @@ Production builds inline Google Fonts CSS at build time, so `npm run build:prod`
 - Use `ng help` for Angular CLI commands
 - Check existing issues in the repository
 
-## 📞 Support
+## Support
 
 For questions or issues related to this repository, please contact the development team or open an issue in the repository.
-
----
-
-**Happy Coding! 🎉**
